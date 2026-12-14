@@ -46,7 +46,7 @@ it('flushes every page', function () {
 it('forgets one path', function () {
     Livewire::test(ManagePageCache::class)
         ->callAction('forget', data: ['path' => 'https://example.com/blog/hello?x=1'])
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertNotified();
 
     expect(PageCache::pathVersion('/blog/hello'))->toBe(1);
@@ -55,7 +55,7 @@ it('forgets one path', function () {
 it('requires a path to forget', function () {
     Livewire::test(ManagePageCache::class)
         ->callAction('forget', data: ['path' => ''])
-        ->assertHasActionErrors(['path' => 'required']);
+        ->assertHasFormErrors(['path' => 'required']);
 });
 
 it('pauses and resumes the cache', function () {
