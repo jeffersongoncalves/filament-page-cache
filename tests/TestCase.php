@@ -18,17 +18,15 @@ use JeffersonGoncalves\Filament\PageCache\Tests\Fixtures\TestPanelProvider;
 use JeffersonGoncalves\PageCache\PageCacheServiceProvider as LaravelPageCacheServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 class TestCase extends Orchestra
 {
     protected function getPackageProviders($app): array
     {
         // Version-specific providers: Filament 4+ ships the form/schema test helpers (fillForm...) in the Schemas
-        // provider; Filament 3 views need the @capture directive provider.
+        // provider.
         $versionSpecific = array_values(array_filter([
             SchemasServiceProvider::class,
-            BladeCaptureDirectiveServiceProvider::class,
         ], 'class_exists'));
 
         return [
